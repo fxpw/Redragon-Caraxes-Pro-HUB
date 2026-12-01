@@ -34,6 +34,10 @@ try {
     Copy-Item -LiteralPath (Join-Path $audio 'LICENSE.txt') -Destination (Join-Path $output 'NAudio-LICENSE.txt') -Force
     Copy-Item -LiteralPath (Join-Path $webview 'LICENSE.txt') -Destination (Join-Path $output 'WebView2-LICENSE.txt') -Force
     Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination (Join-Path $output 'LICENSE.txt') -Force
+    $vueLicense = 'frontend\node_modules\vue\LICENSE'
+    if (Test-Path -LiteralPath $vueLicense) {
+        Copy-Item -LiteralPath $vueLicense -Destination (Join-Path $output 'Vue-LICENSE.txt') -Force
+    }
     New-Item -ItemType Directory -Force (Join-Path $output 'ui') | Out-Null
     Copy-Item -Path 'frontend\dist\*' -Destination (Join-Path $output 'ui') -Recurse -Force
     Write-Output $exe

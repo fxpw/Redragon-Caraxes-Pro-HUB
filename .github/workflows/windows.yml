@@ -1,0 +1,49 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run offline RGB and workspace checks
+        shell: powershell
+        run: |
+          .\tools\Test-RgbSettings.ps1
+          .\tools\Test-Workspace.ps1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build Vue and the Windows HUB
+        shell: powershell
+        run: .\tools\Build-Hub.ps1
+      - name: Upload Windows x64 build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Redragon-Caraxes-Pro-HUB-Windows-x64
+          path: |
+            bin/Caraxes-Pro-HUB.exe
+            bin/Microsoft.Web.WebView2.Core.dll
+            bin/Microsoft.Web.WebView2.WinForms.dll
+            bin/WebView2Loader.dll
+            bin/NAudio.Core.dll
+            bin/NAudio.Wasapi.dll
+            bin/LICENSE.txt
+            bin/WebView2-LICENSE.txt
+            bin/NAudio-LICENSE.txt
+            bin/Vue-LICENSE.txt
+            bin/ui/
+            Run-Hub.cmd
+            README.md
+            LICENSE
+          if-no-files-found: error

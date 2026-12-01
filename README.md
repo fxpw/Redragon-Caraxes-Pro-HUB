@@ -4,6 +4,17 @@ Independent Windows companion for the Redragon Caraxes Pro K644 SE
 (K644CGO-RGB-PRO). The C# host uses WebView2 to display a Vue UI in English or
 Russian. [Redragon product page](https://redragonshop.com/products/caraxes-k644-keyboard-with-larger-size-keycaps) · [Manual and software](https://redragonshop.com/pages/software)
 
+## Run a Windows build
+
+Download the Windows x64 ZIP from [Releases](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/releases)
+or the Windows x64 artifact from a successful [Windows build](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/windows.yml).
+Extract it and run `Run-Hub.cmd` with .NET Framework 4.8 and the WebView2
+Evergreen Runtime installed. Node.js is needed only for source builds.
+
+Maintainers can run [Publish Windows release](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/release-windows.yml)
+with a version tag such as `v0.1.0` and the desired pre-release setting.
+The workflow reruns the Windows checks and publishes the ZIP and its SHA-256.
+
 ## Build and run
 
 Use 64-bit Windows with .NET Framework 4.8, the WebView2 Evergreen Runtime,
