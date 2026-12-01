@@ -7,13 +7,15 @@ Russian. [Redragon product page](https://redragonshop.com/products/caraxes-k644-
 ## Run a Windows build
 
 Download the Windows x64 ZIP from [Releases](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/releases)
-or the Windows x64 artifact from a successful [Windows build](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/windows.yml).
+or the Windows x64 artifact from a successful manual [Windows build](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/windows.yml).
 Extract it and run `Run-Hub.cmd` with .NET Framework 4.8 and the WebView2
 Evergreen Runtime installed. Node.js is needed only for source builds.
 
-Maintainers can run [Publish Windows release](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/release-windows.yml)
-with a version tag such as `v0.1.0` and the desired pre-release setting.
-The workflow reruns the Windows checks and publishes the ZIP and its SHA-256.
+Maintainers start both workflows with **Run workflow** in GitHub Actions.
+**Windows build** runs the offline checks and packages the HUB, compiled UI,
+runtime DLLs, launcher, and licenses. [Publish Windows release](https://github.com/fxpw/Redragon-Caraxes-Pro-HUB/actions/workflows/release-windows.yml)
+accepts a version tag such as `v0.1.0` and the pre-release setting. It calls
+the same build and publishes the ZIP and its SHA-256.
 
 ## Build and run
 
